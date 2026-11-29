@@ -7,13 +7,13 @@
     <parent>
         <groupId>joserodpt.realhoppers</groupId>
         <artifactId>realhoppers-parent</artifactId>
-        <version>0.1</version>
+        <version>0.1.1</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>joserodpt</groupId>
     <artifactId>realhoppers-plugin</artifactId>
-    <version>0.1</version>
+    <version>0.1.1</version>
     <packaging>jar</packaging>
 
     <name>realhoppers-plugin</name>
