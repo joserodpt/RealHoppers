@@ -28,11 +28,11 @@ import joserodpt.realutils.gui.MaterialPickerGUI;
 import joserodpt.realutils.gui.Pagination;
 import joserodpt.realutils.input.PlayerInput;
 import joserodpt.realutils.item.Items;
+import joserodpt.realutils.sound.Sfx;
 import joserodpt.realutils.text.Text;
 import net.milkbowl.vault.economy.EconomyResponse;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -490,7 +490,7 @@ public class GUIManager {
         //the money is already in their account, so the lower balance is written now rather than at
         //the next flush, which a crash could skip
         rh.getDatabaseManager().saveNow(hopper);
-        target.playSound(target.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
+        Sfx.SUCCESS.play(target);
     }
 
     /**
@@ -510,7 +510,7 @@ public class GUIManager {
         //setXp fires the state change event, which brings this screen back through refresh
         hopper.setXp(0);
         rh.getDatabaseManager().saveNow(hopper);
-        target.playSound(target.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
+        Sfx.SUCCESS.play(target);
 
         TranslatableLine.HOPPER_XP_COLLECTED
                 .with(VALUE, String.valueOf(gathered)).send(target);
@@ -638,7 +638,7 @@ public class GUIManager {
         if (!pages.exists(page)) {
             return;
         }
-        target.playSound(target.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 50, 50);
+        Sfx.PAGE.play(target);
         openFilter(target, hopper, page);
     }
 
@@ -774,7 +774,7 @@ public class GUIManager {
         }
 
         final int set = hopper.setTraitTier(trait, next);
-        target.playSound(target.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1, 1);
+        Sfx.LEVEL_UP.play(target);
 
         TranslatableLine.TRAIT_TIER_UPGRADED
                 .with(TRAIT, trait.getName())
